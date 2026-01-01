@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Rafiya 🌻</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#fff6d6,#ffffff);
+  overflow:hidden;
+}
+
+.slide{
+  width:100%;
+  height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+}
+
+.slide.active{ display:flex; }
+
+.card{
+  background:rgba(255,255,255,0.95);
+  border-radius:26px;
+  padding:32px;
+  max-width:380px;
+  box-shadow:0 20px 45px rgba(0,0,0,0.12);
+  animation:fadeIn 1.5s ease;
+}
+
+h1{
+  font-family:'Patrick Hand',cursive;
+  color:#6b5b00;
+}
+
+p{
+  font-size:0.95rem;
+  color:#333;
+  line-height:1.6;
+}
+
+button{
+  background:#ffd966;
+  border:none;
+  padding:12px 24px;
+  border-radius:30px;
+  margin-top:20px;
+  cursor:pointer;
+  font-size:0.9rem;
+}
+
+button:hover{ transform:scale(1.05); }
+
+.cat{
+  font-size:3rem;
+  cursor:pointer;
+  animation:float 3s ease-in-out infinite;
+}
+
+.hug{
+  font-size:2.5rem;
+  animation:hug 1.5s ease-in-out infinite;
+}
+
+.sunflower{
+  position:fixed;
+  font-size:1.5rem;
+  opacity:0.6;
+  animation:float 4s ease-in-out infinite;
+}
+
+.heart{
+  position:fixed;
+  font-size:1.2rem;
+  animation:rise 3s linear forwards;
+}
+
+.footer{
+  font-size:0.85rem;
+  color:#555;
+  margin-top:20px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+  100%{transform:translateY(0);}
+}
+
+@keyframes hug{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+@keyframes rise{
+  from{bottom:0;opacity:1;}
+  to{bottom:100vh;opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_7f6f6f93f7.mp3">
+</audio>
+
+<div class="sunflower" style="top:8%;left:5%;">🌻</div>
+<div class="sunflower" style="top:75%;left:85%;">🌻</div>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <div class="card">
+    <h1>Hey Rafiya 🌻</h1>
+    <p>I made this slowly and gently, just for you.</p>
+    <button onclick="nextSlide()">Begin</button>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <div class="card">
+    <div class="cat" onclick="meow()">🐱</div>
+    <p>This little cat wanted to sit with you first.</p>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="card">
+    <h1>From my heart 🤍</h1>
+
+    <!-- ✏️ EDIT APOLOGY TEXT BELOW -->
+    <p>
+      dear puchi,<br><br>
+      i havent been a good hooman and a boyfriend to you in the first day of the new year
+      but i promise to treat you and love you like the loml for the rest of the year.<br><br>
+      You deserve all the happiness and i hate that i made you cry.
+    </p>
+
+    <button onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide">
+  <div class="card">
+    <div class="hug">🤍🫂🤍</div>
+    <p>If I could, I’d hug you right now and hold on a little longer.</p>
+    <button onclick="nextSlide()">Next</button>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="card">
+    <h1>One last thing 🌱</h1>
+    <p>
+      Happy New Year.<br>
+      I hope I still get to learn, grow,<br>
+      and choose you better this year.
+    </p>
+    <button onclick="forgive()">If you forgive me 💛</button>
+    <div class="footer">No pressure. Take your time.</div>
+  </div>
+</div>
+
+<script>
+let current=0;
+const slides=document.querySelectorAll('.slide');
+
+function nextSlide(){
+  if(current===0){
+    document.getElementById("bgMusic").play();
+  }
+  slides[current].classList.remove('active');
+  current++;
+  if(current>=slides.length) current=slides.length-1;
+  slides[current].classList.add('active');
+}
+
+function meow(){
+  alert("meow 🐾");
+}
+
+function forgive(){
+  for(let i=0;i<15;i++){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText="💛";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
